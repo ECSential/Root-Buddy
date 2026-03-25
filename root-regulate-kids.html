@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Root & Regulate Kids</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sky: #E8F4FF;
+  --sky-mid: #B8DEFF;
+  --sky-deep: #6CB8F0;
+  --sky-dark: #1A6BB5;
+  --mint: #D4F5EC;
+  --mint-mid: #5BC8A8;
+  --mint-dark: #1A8A6A;
+  --blush: #FFE8F2;
+  --blush-mid: #FF7FAB;
+  --blush-dark: #C0336A;
+  --sun: #FFF3D4;
+  --sun-mid: #FFB347;
+  --sun-dark: #C47A00;
+  --lav: #EEE8FF;
+  --lav-mid: #A78BFA;
+  --lav-dark: #5B3FCC;
+  --coral: #FFE8E4;
+  --coral-mid: #FF7A60;
+  --coral-dark: #C03A20;
+  --teal-light: #D4F5EC;
+  --teal-mid: #5BC8A8;
+  --teal-dark: #1A8A6A;
+  --white: #FFFFFF;
+  --off-white: #F7FAFE;
+  --text: #1A2840;
+  --text-mid: #3A5070;
+  --text-soft: #6A87A8;
+  --shadow: 0 4px 20px rgba(26,107,181,0.10);
+  --shadow-lg: 0 8px 40px rgba(26,107,181,0.15);
+  --r: 20px;
+  --r-sm: 12px;
+  --r-xs: 8px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Nunito',sans-serif;background:linear-gradient(160deg,#E8F4FF 0%,#F0FAFF 40%,#EEF9F5 70%,#FFF0F8 100%);min-height:100vh;color:var(--text);font-size:16px;line-height:1.6;}
+.app{max-width:680px;margin:0 auto;padding:24px 16px 80px;position:relative;}
+.screen{display:none;}
+.screen.active{display:block;}
+
+/* HEADER */
+.header{text-align:center;margin-bottom:28px;}
+.logo-badge{display:inline-flex;align-items:center;gap:8px;background:white;border-radius:50px;padding:8px 18px;box-shadow:var(--shadow);margin-bottom:20px;font-size:13px;font-weight:800;color:var(--sky-dark);}
+h1{font-family:'Baloo 2',cursive;font-size:clamp(26px,6vw,40px);font-weight:800;color:var(--sky-dark);line-height:1.15;margin-bottom:8px;}
+h1 span{color:var(--mint-dark);}
+.tagline{font-size:16px;color:var(--text-mid);font-weight:600;}
+
+/* CARDS */
+.card{background:white;border-radius:var(--r);padding:28px;box-shadow:var(--shadow);margin-bottom:20px;}
+.card p{font-size:16px;color:var(--text-mid);margin-bottom:14px;line-height:1.7;font-weight:600;}
+.card p:last-child{margin-bottom:0;}
+.card strong{color:var(--text);}
+
+/* TIPS ROW */
+.tips-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0;}
+.tip-pill{background:var(--sky);border-radius:var(--r-sm);padding:10px 14px;font-size:14px;font-weight:700;color:var(--sky-dark);display:flex;align-items:center;gap:8px;}
+.tip-pill .ti{font-size:18px;flex-shrink:0;}
+
+/* BUDDY PREVIEW */
+.buddy-preview{background:linear-gradient(135deg,var(--sky) 0%,var(--lav) 100%);border-radius:var(--r-sm);padding:16px 20px;display:flex;align-items:center;gap:16px;margin-top:20px;}
+.bp-icons{font-size:28px;display:flex;gap:4px;}
+.bp-text{font-size:14px;font-weight:700;color:var(--sky-dark);}
+.bp-text span{font-size:13px;color:var(--text-soft);font-weight:600;display:block;margin-top:2px;}
+
+/* BUTTONS */
+.btn-primary{display:block;width:100%;background:linear-gradient(135deg,var(--sky-deep),var(--sky-dark));color:white;border:none;border-radius:50px;padding:16px 32px;font-family:'Nunito',sans-serif;font-size:18px;font-weight:800;cursor:pointer;transition:transform .15s,box-shadow .15s;box-shadow:0 4px 16px rgba(26,107,181,.30);margin-top:20px;}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(26,107,181,.35);}
+.btn-secondary{display:inline-flex;align-items:center;gap:8px;background:white;color:var(--sky-dark);border:2px solid var(--sky-mid);border-radius:50px;padding:10px 22px;font-family:'Nunito',sans-serif;font-size:15px;font-weight:800;cursor:pointer;transition:all .15s;}
+.btn-secondary:hover{background:var(--sky);}
+
+/* PROGRESS */
+.progress-wrap{margin-bottom:20px;}
+.progress-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+.progress-label{font-size:13px;font-weight:800;color:var(--text-soft);text-transform:uppercase;letter-spacing:.06em;}
+.progress-count{font-size:13px;font-weight:800;color:var(--sky-dark);}
+.progress-bar{background:var(--sky-mid);border-radius:50px;height:10px;overflow:hidden;}
+.progress-fill{background:linear-gradient(90deg,var(--mint-mid),var(--sky-deep));height:100%;border-radius:50px;transition:width .4s cubic-bezier(.34,1.56,.64,1);}
+
+/* DOMAIN HEADER */
+.domain-header{background:white;border-radius:var(--r);padding:18px 22px;box-shadow:var(--shadow);margin-bottom:16px;display:flex;align-items:center;gap:14px;}
+.domain-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;}
+.domain-name{font-family:'Baloo 2',cursive;font-size:18px;font-weight:700;color:var(--text);margin-bottom:2px;}
+.domain-sub{font-size:13px;color:var(--text-soft);font-weight:600;}
+
+/* QUESTION CARD */
+.question-card{background:white;border-radius:var(--r);padding:26px;box-shadow:var(--shadow);margin-bottom:16px;animation:slideIn .3s ease;transition:border .2s;}
+@keyframes slideIn{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+.q-num{font-size:12px;font-weight:800;color:var(--text-soft);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;}
+.q-text{font-size:18px;font-weight:700;color:var(--text);line-height:1.5;margin-bottom:22px;}
+
+/* ANSWERS */
+.answers{display:flex;flex-direction:column;gap:9px;}
+.answer-btn{display:flex;align-items:center;gap:14px;background:var(--off-white);border:2px solid transparent;border-radius:var(--r-sm);padding:13px 16px;cursor:pointer;transition:all .15s;font-family:'Nunito',sans-serif;text-align:left;width:100%;}
+.answer-btn:hover{background:var(--sky);border-color:var(--sky-mid);transform:translateX(4px);}
+.answer-btn.selected{background:var(--sky);border-color:var(--sky-deep);}
+.a-emoji{font-size:24px;flex-shrink:0;width:30px;text-align:center;}
+.a-label{font-size:15px;font-weight:700;color:var(--text);}
+.a-sub{font-size:12px;color:var(--text-soft);font-weight:600;}
+
+/* NAV */
+.q-nav{display:flex;gap:10px;align-items:center;}
+.q-nav .btn-primary{flex:1;margin-top:0;padding:14px 20px;font-size:16px;}
+
+/* TRANSITION */
+.domain-transition{background:white;border-radius:var(--r);padding:32px 28px;box-shadow:var(--shadow-lg);text-align:center;animation:popIn .4s cubic-bezier(.34,1.56,.64,1);}
+@keyframes popIn{from{opacity:0;transform:scale(.92);}to{opacity:1;transform:scale(1);}}
+.big-icon{font-size:58px;margin-bottom:14px;display:block;}
+.domain-transition h2{font-family:'Baloo 2',cursive;font-size:24px;font-weight:800;color:var(--text);margin-bottom:8px;}
+.domain-transition p{font-size:15px;color:var(--text-mid);font-weight:600;margin-bottom:20px;}
+.next-domain-pill{display:inline-flex;align-items:center;gap:10px;background:var(--sky);border-radius:var(--r-sm);padding:12px 20px;font-size:15px;font-weight:800;color:var(--sky-dark);margin-bottom:20px;}
+
+/* RESULTS */
+.results-header{text-align:center;margin-bottom:28px;animation:popIn .5s cubic-bezier(.34,1.56,.64,1);}
+.celebration{font-size:52px;margin-bottom:12px;display:block;}
+.results-header h2{font-family:'Baloo 2',cursive;font-size:30px;font-weight:800;color:var(--sky-dark);margin-bottom:6px;}
+.results-header p{font-size:16px;color:var(--text-mid);font-weight:600;}
+
+/* PROFILE GRID */
+.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:28px;}
+.profile-item{background:white;border-radius:var(--r-sm);padding:13px 15px;box-shadow:var(--shadow);display:flex;align-items:center;gap:10px;}
+.pi-icon{font-size:22px;flex-shrink:0;}
+.pi-name{font-size:12px;font-weight:800;color:var(--text);margin-bottom:4px;}
+.level-badge{display:inline-block;border-radius:50px;padding:3px 10px;font-size:11px;font-weight:800;}
+.lv-rustig{background:var(--mint);color:var(--mint-dark);}
+.lv-moving{background:var(--sun);color:var(--sun-dark);}
+.lv-mix{background:var(--blush);color:var(--blush-dark);}
+
+/* BUDDY CARDS */
+.buddies-title{font-family:'Baloo 2',cursive;font-size:24px;font-weight:800;color:var(--text);text-align:center;margin-bottom:6px;}
+.buddies-sub{font-size:14px;color:var(--text-soft);font-weight:600;text-align:center;margin-bottom:20px;}
+.buddy-card{background:white;border-radius:var(--r);padding:26px;box-shadow:var(--shadow-lg);margin-bottom:16px;animation:slideIn .4s ease;position:relative;overflow:hidden;}
+.buddy-card::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;border-radius:var(--r) var(--r) 0 0;}
+.bc-sky::before{background:linear-gradient(90deg,var(--sky-deep),var(--sky-dark));}
+.bc-mint::before{background:linear-gradient(90deg,var(--mint-mid),var(--mint-dark));}
+.bc-blush::before{background:linear-gradient(90deg,var(--blush-mid),var(--blush-dark));}
+.bc-sun::before{background:linear-gradient(90deg,var(--sun-mid),var(--sun-dark));}
+.bc-lav::before{background:linear-gradient(90deg,var(--lav-mid),var(--lav-dark));}
+.bc-coral::before{background:linear-gradient(90deg,var(--coral-mid),var(--coral-dark));}
+.bc-teal::before{background:linear-gradient(90deg,var(--teal-mid),var(--teal-dark));}
+
+.buddy-top{display:flex;align-items:flex-start;gap:16px;margin-bottom:16px;}
+.buddy-avatar{width:78px;height:78px;border-radius:50% 60% 50% 60%;display:flex;align-items:center;justify-content:center;font-size:40px;flex-shrink:0;}
+.bc-sky   .buddy-avatar{background:linear-gradient(135deg,var(--sky-mid),var(--sky-deep));}
+.bc-mint  .buddy-avatar{background:linear-gradient(135deg,var(--mint),var(--mint-mid));}
+.bc-blush .buddy-avatar{background:linear-gradient(135deg,var(--blush),var(--blush-mid));}
+.bc-sun   .buddy-avatar{background:linear-gradient(135deg,var(--sun),var(--sun-mid));}
+.bc-lav   .buddy-avatar{background:linear-gradient(135deg,var(--lav),var(--lav-mid));}
+.bc-coral .buddy-avatar{background:linear-gradient(135deg,var(--coral),var(--coral-mid));}
+.bc-teal  .buddy-avatar{background:linear-gradient(135deg,var(--teal-light),var(--teal-mid));}
+
+.buddy-domain-label{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--text-soft);margin-bottom:4px;}
+.buddy-name-big{font-family:'Baloo 2',cursive;font-size:28px;font-weight:800;color:var(--text);line-height:1;margin-bottom:6px;}
+.buddy-desc{font-size:14px;color:var(--text-mid);font-weight:600;line-height:1.6;margin-bottom:16px;font-style:italic;}
+.buddy-says-box{background:var(--sky);border-radius:var(--r-sm);padding:14px 16px;margin-bottom:16px;}
+.bsb-label{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--sky-dark);margin-bottom:6px;}
+.bsb-text{font-size:14px;color:var(--text);font-weight:600;line-height:1.6;}
+
+.outcome-title{font-family:'Baloo 2',cursive;font-size:15px;font-weight:700;color:var(--text);margin-bottom:8px;margin-top:14px;}
+.outcome-text{font-size:14px;color:var(--text-mid);font-weight:600;line-height:1.7;margin-bottom:12px;}
+.tips-list{display:flex;flex-direction:column;gap:7px;}
+.tip-item{display:flex;align-items:flex-start;gap:10px;background:var(--off-white);border-radius:var(--r-xs);padding:10px 12px;font-size:14px;font-weight:600;color:var(--text);}
+.tip-icon{font-size:17px;flex-shrink:0;margin-top:1px;}
+
+/* NAME INPUT */
+.name-section{margin-top:20px;padding-top:16px;border-top:2px dashed var(--sky-mid);}
+.name-label{font-size:14px;font-weight:800;color:var(--sky-dark);margin-bottom:8px;display:flex;align-items:center;gap:6px;}
+.name-input{width:100%;border:2px solid var(--sky-mid);border-radius:var(--r-sm);padding:12px 16px;font-family:'Nunito',sans-serif;font-size:16px;font-weight:700;color:var(--text);background:white;outline:none;transition:border-color .15s;}
+.name-input:focus{border-color:var(--sky-deep);}
+.name-input::placeholder{color:var(--text-soft);font-weight:600;}
+
+/* CLOSING */
+.closing-card{background:linear-gradient(135deg,var(--sky) 0%,var(--lav) 100%);border-radius:var(--r);padding:26px;margin-top:24px;text-align:center;}
+.closing-card h3{font-family:'Baloo 2',cursive;font-size:20px;font-weight:800;color:var(--sky-dark);margin-bottom:8px;}
+.closing-card > p{font-size:14px;color:var(--text-mid);font-weight:600;line-height:1.6;margin-bottom:14px;}
+.closing-points{display:flex;flex-direction:column;gap:10px;text-align:left;margin:14px 0;}
+.closing-point{display:flex;align-items:flex-start;gap:10px;background:rgba(255,255,255,.6);border-radius:var(--r-xs);padding:12px 14px;font-size:14px;font-weight:700;color:var(--text);}
+.cp-icon{font-size:20px;flex-shrink:0;}
+
+/* BEGELEIDER */
+.beg-toggle{display:flex;width:100%;background:white;border:2px solid var(--sky-mid);border-radius:var(--r-sm);padding:14px 20px;font-family:'Nunito',sans-serif;font-size:15px;font-weight:800;color:var(--sky-dark);cursor:pointer;text-align:left;align-items:center;justify-content:space-between;margin-top:24px;transition:all .15s;}
+.beg-toggle:hover{background:var(--sky);}
+.t-arrow{transition:transform .2s;font-size:16px;}
+.t-arrow.open{transform:rotate(180deg);}
+.beg-content{display:none;background:white;border:2px solid var(--sky-mid);border-top:none;border-radius:0 0 var(--r-sm) var(--r-sm);padding:24px;}
+.beg-content.visible{display:block;}
+.beg-intro{background:var(--sky);border-radius:var(--r-xs);padding:14px 16px;font-size:14px;color:var(--text-mid);font-weight:600;line-height:1.6;margin-bottom:20px;}
+.beg-domain{margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid var(--sky-mid);}
+.beg-domain:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+.beg-domain-title{font-size:15px;font-weight:800;color:var(--text);margin-bottom:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.beg-domain p{font-size:13px;color:var(--text-mid);font-weight:600;line-height:1.7;}
+
+/* PRINT & RESTART */
+.print-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:white;border:2px solid var(--sky-mid);border-radius:50px;padding:14px;font-family:'Nunito',sans-serif;font-size:15px;font-weight:800;color:var(--sky-dark);cursor:pointer;margin-top:16px;transition:all .15s;}
+.print-btn:hover{background:var(--sky);}
+.restart-btn{display:block;text-align:center;font-size:14px;font-weight:700;color:var(--text-soft);cursor:pointer;margin-top:12px;padding:8px;}
+.restart-btn:hover{color:var(--sky-dark);}
+
+@media(max-width:480px){.tips-row,.profile-grid{grid-template-columns:1fr;}h1{font-size:24px;}.q-text{font-size:16px;}}
+@media print{body{background:white;}.btn-primary,.btn-secondary,.print-btn,.restart-btn,.beg-toggle,.name-section,.progress-wrap,.q-nav{display:none!important;}.beg-content{display:block!important;}.buddy-card{page-break-inside:avoid;box-shadow:none;border:1px solid #ddd;}#screen-intro,#screen-question,#screen-transition{display:none!important;}#screen-results{display:block!important;}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- INTRO -->
+<div id="screen-intro" class="screen active">
+  <div class="header">
+    <div class="logo-badge">🌱 Root &amp; Regulate Kids</div>
+    <h1>Hoi! Fijn dat<br><span>je er bent.</span></h1>
+    <p class="tagline">Ontdek hoe jóuw systeem werkt</p>
+  </div>
+  <div class="card">
+    <p>Dit is <strong>geen toets</strong>. Er zijn geen goede of foute antwoorden. Je kunt ook niet zakken of iets fout doen.</p>
+    <p>Dit is meer een <strong>ontdekkingstocht</strong>. Je gaat ontdekken hoe jóuw systeem werkt. Want ieder mens is anders gebouwd van binnen. Jouw brein, jouw lichaam, jouw gevoel... dat is helemaal van jou.</p>
+    <p>Je gaat <strong>35 zinnen</strong> lezen. Bij elke zin kies je hoe goed die bij jou past. Dat is alles.</p>
+    <div class="tips-row">
+      <div class="tip-pill"><span class="ti">✅</span>Geen goed of fout</div>
+      <div class="tip-pill"><span class="ti">🤔</span>Mag nadenken</div>
+      <div class="tip-pill"><span class="ti">❓</span>Vragen mag altijd</div>
+      <div class="tip-pill"><span class="ti">💛</span>Jij bent al bijzonder</div>
+    </div>
+    <div class="buddy-preview">
+      <div class="bp-icons">👾🌊⚡</div>
+      <div class="bp-text">Aan het einde ontmoet je jouw drie Root Buddies!
+        <span>Drie schattige monstertjes die precies bij jou passen. Jij mag ze zelf een naam geven.</span>
+      </div>
+    </div>
+  </div>
+  <button class="btn-primary" onclick="startQuiz()">We gaan! 🚀</button>
+</div>
+
+<!-- QUESTION -->
+<div id="screen-question" class="screen">
+  <div class="progress-wrap">
+    <div class="progress-top">
+      <span class="progress-label">Jouw ontdekkingstocht</span>
+      <span class="progress-count" id="q-counter">1 / 35</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:3%"></div></div>
+  </div>
+  <div class="domain-header" id="domain-header">
+    <div class="domain-icon" id="d-icon">👂</div>
+    <div>
+      <div class="domain-name" id="d-name">Prikkels &amp; Zintuigen</div>
+      <div class="domain-sub" id="d-sub">Hoe hard prikkels bij jou binnenkomen</div>
+    </div>
+  </div>
+  <div class="question-card" id="question-card">
+    <div class="q-num" id="q-num">Vraag 1 van 5</div>
+    <div class="q-text" id="q-text"></div>
+    <div class="answers" id="answers"></div>
+  </div>
+  <div class="q-nav">
+    <button class="btn-secondary" id="btn-prev" onclick="prevQ()">← Terug</button>
+    <button class="btn-primary" id="btn-next" onclick="nextQ()">Volgende →</button>
+  </div>
+</div>
+
+<!-- TRANSITION -->
+<div id="screen-transition" class="screen">
+  <div class="domain-transition">
+    <span class="big-icon">⭐</span>
+    <h2 id="trans-title">Super gedaan!</h2>
+    <p id="trans-msg"></p>
+    <div class="next-domain-pill" id="trans-next"></div>
+    <button class="btn-primary" onclick="startNextDomain()">Verder! →</button>
+  </div>
+</div>
+
+<!-- RESULTS -->
+<div id="screen-results" class="screen">
+  <div class="results-header">
+    <span class="celebration">🎉</span>
+    <h2>Jouw Root Profiel!</h2>
+    <p>Je hebt het ingevuld. Hieronder zie je jouw uitkomst.</p>
+  </div>
+  <div class="profile-grid" id="profile-grid"></div>
+  <div class="buddies-title">Jouw drie Root Buddies 👾</div>
+  <div class="buddies-sub">Dit zijn de monstertjes die het beste bij jou passen. Geef ze een naam!</div>
+  <div id="buddy-cards"></div>
+  <div class="closing-card">
+    <h3>Dit ben jij 🌟</h3>
+    <p>Je hebt nu jouw drie Root Buddies ontmoet. Samen vormen zij jouw unieke mix. Want geen enkel kind heeft precies dezelfde drie buddies. Dat maakt jouw profiel helemaal van jou.</p>
+    <div class="closing-points">
+      <div class="closing-point"><span class="cp-icon">🌱</span><span>Jouw uitkomst betekent niet dat er iets mis is. Het laat zien hoe jouw systeem werkt, en dat is voor iedereen anders.</span></div>
+      <div class="closing-point"><span class="cp-icon">💪</span><span>Jij bent de expert op jouzelf. Dit profiel helpt jou en de mensen om je heen jou beter te begrijpen.</span></div>
+      <div class="closing-point"><span class="cp-icon">🌟</span><span>Kleine dingen helpen echt. Bewegen, rust, ritme en een veilig gevoel zijn de vier dingen die jouw systeem het beste ondersteunen.</span></div>
+    </div>
+  </div>
+  <button class="beg-toggle" onclick="toggleBeg(this)">
+    <span>📋 Voor ouders en begeleiders</span>
+    <span class="t-arrow">▼</span>
+  </button>
+  <div class="beg-content" id="beg-content">
+    <div class="beg-intro"><strong>Wat is het ECS?</strong><br>Het endocannabinoïde systeem (ECS) is een netwerk in het lichaam dat als een soort regelaar werkt. Het helpt het lichaam en brein in balans te blijven. Het regelt onder andere hoe iemand omgaat met prikkels, stress, slaap, gevoelens en sociale situaties. Bij veel neurodivergente kinderen werkt dit systeem net iets anders. Dat verklaart waarom bepaalde situaties voor hen meer energie kosten. De uitkomst van dit profiel is geen diagnose. Het is een kaart die laat zien op welke gebieden dit kind extra aandacht en begrip nodig heeft.</div>
+    <div id="beg-domains"></div>
+  </div>
+  <button class="print-btn" onclick="window.print()">🖨️ Resultaten afdrukken</button>
+  <div class="restart-btn" onclick="restartQuiz()">↺ Opnieuw beginnen</div>
+</div>
+
+</div>
+<script>
+const D=[
+  {id:'prikkels',name:'Prikkels & Zintuigen',sub:'Hoe hard prikkels bij jou binnenkomen',icon:'👂',color:'bc-sky',
+   buddy:{name:'RADAR',emoji:'📡',desc:'Radar heeft enorme oren, grote spiegelende ogen en een kleine antenne op zijn hoofd die altijd zachtjes draait. Hij is fel groen met zilveren vlekjes. Overal waar hij komt, merkt hij meteen alles op.'},
+   says:'Hoi! Ik merk van alles op. Geluiden, lichten, geuren... mijn antenne staat altijd aan. Soms is dat best veel. Maar ik heb ook geleerd dat ik de beste ben in het ontdekken van dingen die anderen missen. Dat maakt mij bijzonder. En jou ook. Hoe ga jij mij noemen?',
+   qs:['Achtergrondgeluiden die anderen niet lijken te horen (ventilator, tl-licht, verre muziek) trekken mijn aandacht en storen mij.','Na een drukke dag op school of een feestje heb ik tijd alleen nodig om bij te komen.','Bepaalde stoffen, naden of etiketten in kleding voelen irritant of vervelend aan.','Felle lampen, zonlicht of schermen zijn voor mij snel te fel.','Sterke geuren (parfum, eten, verf, zwembad) storen mij of maken mij onrustig.'],
+   beg:'Een hoge uitkomst hier betekent dat het kind meer zintuiglijke informatie verwerkt dan gemiddeld. Geluiden, lichten, geuren en aanrakingen komen harder binnen. Dit is geen overdrijving. Het brein filtert letterlijk minder, waardoor meer prikkels tegelijk aankomen. Aan het einde van een drukke dag is de drempel vaak veel lager dan \'s ochtends. Rustmomenten na sensorisch belastende situaties zijn neurobiologisch noodzakelijk. Denk aan oordopjes, een rustige terugtrekplek, en bewuste overgangsruimte na school of drukke activiteiten.',
+   levels:{
+     rustig:{text:'Jouw zintuigen verwerken prikkels op een manier die goed bij je past. Geluiden, lichten en geuren komen binnen zonder dat je er veel energie aan kwijt bent. Jij raakt in drukke situaties waarschijnlijk niet snel overprikkeld.',tips:[['🛋️','Een rustig plekje opzoeken is altijd slim als het toch even te veel is'],['💬','Je mag altijd vragen hoe anderen hiermee omgaan']]},
+     moving:{text:'Jouw zintuigen vangen ontzettend veel op. Sommige mensen hebben een soort filter die een hoop dingen tegenhoudt. Bij jou staat dat filter wat verder open. Dat betekent dat je veel opmerkt wat anderen missen, en dat er ook meer energie naartoe gaat. Het is fijn om dat te weten, zodat jij en de mensen om je heen daar rekening mee kunnen houden.',tips:[['🎧','Oordopjes of een koptelefoon op drukke plekken. Dat is slim, niet overdreven'],['🌳','Na school even buiten bewegen helpt je zintuigen zakken'],['🛋️','Een rustige plek thuis waar je kunt bijkomen is heel fijn om te hebben'],['💬','Vertel aan de mensen om je heen wat jij merkt']]},
+     mix:{text:'Jouw zintuigen zijn superscherp ingesteld. Je brein heeft als het ware een héél gevoelige antenne die de hele dag aanstaat. Dat is niet raar en niet overdreven. Het is gewoon hoe jouw systeem gebouwd is. En ja, dat kost energie. Elke dag weer. Jij en de mensen om je heen mogen dit serieus nemen. Rustmomenten zijn voor jou geen verwennerij. Ze zijn echt nodig.',tips:[['🎧','Oordopjes of een koptelefoon zijn jouw hulpmiddel. Gebruik ze zonder schaamte'],['🌳','Elke dag even buiten in de natuur helpt je brein resetten, ook als het maar heel kort is'],['🛋️','Plan elke dag een echte rustpauze. Niet als beloning, maar als noodzaak'],['🏠','Zoek samen een vaste rustige plek thuis waar je naartoe kunt als het te veel wordt'],['🌙','Zorg dat je slaapplek zo rustig en donker mogelijk is']]}
+   }
+  },
+  {id:'gevoelens',name:'Gevoelens & Emoties',sub:'Hoe sterk en hoe lang gevoelens bij jou zijn',icon:'💜',color:'bc-blush',
+   buddy:{name:'DIEP',emoji:'💜',desc:'Diep is een zacht, rond, paars wezentje met een groot glanzend hart op zijn buik dat van kleur verandert met zijn stemming. Als hij blij is gloeit het goud, als hij verdrietig is wordt het blauw, als hij boos is rood.'},
+   says:'Hoi. Ik voel altijd heel veel. Mijn hart laat zien hoe ik me voel, maar bij jou zit dat vanbinnen. Jij voelt ook heel veel, misschien meer dan de mensen om je heen doorhebben. Dat is niet raar. Gevoelens zijn informatie. En jij ontvangt er heel veel. Hoe ga jij mij noemen?',
+   qs:['Mijn gevoelens voelen voor mij heel sterk aan, sterker dan het lijkt te zijn bij andere kinderen om mij heen.','Als ik boos, verdrietig of bang ben, duurt het lang voordat ik weer rustig ben.','Als er iets verandert wat ik niet verwachtte, word ik daar flink van streek van.','Ik blijf lang nadenken over wat er eerder op de dag is gebeurd, ook als ik dat eigenlijk niet wil.','Ik doe dingen om me beter te voelen als ik van streek ben, zoals bewegen, muziek, me terugtrekken of eten.'],
+   beg:'Een hoge uitkomst hier betekent dat emoties sterker en langer aankomen. In het brein zit een kleine structuur (de amygdala) die reageert op spanning en gevaar. Bij dit kind staat die gevoeliger afgesteld. Dit betekent niet dat het kind overdrijft. Het betekent dat emotionele prikkels meer verwerkingstijd vragen. Vermijd druk om er snel overheen te komen. Beweging, voorspelbaarheid en rustige verwerkingstijd zijn de meest effectieve ondersteuning.',
+   levels:{
+     rustig:{text:'Jouw gevoelens komen op, mogen er zijn, en zakken ook weer weg. Dat gaat jou redelijk goed af. Gevoelens mogen er altijd zijn, en bij jou gaan ze ook weer vrij snel voorbij.',tips:[['💬','Als je wilt weten hoe anderen met hun gevoelens omgaan, mag je dat altijd vragen'],['📓','Als iets toch een keer heel lang blijft hangen, mag je dat bespreken met iemand die je vertrouwt']]},
+     moving:{text:'In je brein zit een klein stukje dat reageert op alles wat spannend, eng of verdrietig is. Bij sommige mensen staat dat stukje wat gevoeliger afgesteld. Dat betekent dat gevoelens sterker binnenkomen, en ook wat langer blijven. Dat is niet overdreven. Dat is gewoon hoe jouw systeem werkt. Het is fijn om dat te weten, want dan snap jij en snappen anderen waarom jij soms meer tijd nodig hebt.',tips:[['🏃','Bewegen als je van streek bent (rennen, springen, fietsen) helpt echt'],['🎵','Muziek die past bij hoe je je voelt kan helpen het los te laten'],['✏️','Tekenen of opschrijven wat er in je hoofd zit geeft ruimte'],['💬','Je hoeft niet meteen te praten. Wachten tot je rustiger bent is ook prima']]},
+     mix:{text:'Jij voelt heel veel. Blijdschap, boosheid, verdriet, spanning... bij jou komen die gevoelens vol en groot binnen. In je brein zit een stukje dat bij jou heel gevoelig is ingesteld. Het betekent dat je heel diep kunt voelen en heel goed aanvoelt wat er om je heen gebeurt. Dat is een echte kwaliteit. Maar het betekent ook dat jij, en de mensen om je heen, hier echt rekening mee mogen houden.',tips:[['🏃','Beweeg als het te veel wordt. Je lichaam helpt je hoofd'],['🎵','Maak een playlist met muziek die jou rustiger maakt'],['✏️','Houd een gevoelensdagboek bij. Tekeningen tellen ook'],['🧸','Zoek een rustige plek en een vertrouwd voorwerp of persoon als het te heftig wordt'],['⏳','Geef jezelf tijd. Je hoeft niet snel over iets heen te zijn']]}
+   }
+  },
+  {id:'aandacht',name:'Aandacht & Energie',sub:'Hoe je concentratie en energie werken',icon:'⚡',color:'bc-sun',
+   buddy:{name:'VONK',emoji:'⚡',desc:'Vonk is een fel oranje energiek monstertje met een bliksemschicht op zijn hoofd die oplicht als hij geconcentreerd is. Hij kan ongelooflijk snel bewegen, maar staat ook weleens ineens stil en kijkt een beetje verward om zich heen.'},
+   says:'HEI! Ik ben helemaal aan! Of juist helemaal uit. Daartussenin bestaat bij mij bijna niet. Als iets mij interesseert ga ik er VOLLEDIG voor. Als iets saai is... dan werkt mijn bliksemschicht even niet. Dat ken jij waarschijnlijk ook. Bewegen helpt mij altijd om weer op gang te komen. En een goede reden. Hoe ga jij mij noemen?',
+   qs:['Als iets mij echt interesseert, vergeet ik alles om mij heen en merk ik niets meer van de tijd.','Beginnen met iets wat ik saai vind of niet wil, is heel moeilijk, ook als ik weet dat het moet.','Ik wissel af: soms kan ik heel veel, en dan ben ik ineens helemaal leeg.','Mijn aandacht wordt snel afgeleid door geluiden, beweging of mijn eigen gedachten.','Ik werk veel beter als iets spannend is of als ik het echt wil, dan bij gewone of verplichte taken.'],
+   beg:'Een hoge uitkomst hier betekent dat het kind een ander aandachtsprofiel heeft. Bij intrinsiek interessante taken kan de concentratie uitstekend zijn. Bij taken zonder directe interesse is starten en doorzetten heel moeilijk. Dit heeft te maken met hoe het brein een bepaald stofje (dopamine) aanmaakt bij beloningsverwerking. Dit is geen luiheid. Omgevingsontwerp, betekenisgeving en beweging voor cognitieve taken zijn effectiever dan druk of straf.',
+   levels:{
+     rustig:{text:'Jouw aandacht en energie verdelen zich redelijk gelijkmatig over de dag. Starten lukt je redelijk goed, ook als iets niet meteen superleuk is.',tips:[['🎯','Blijf gevarieerd bezig en zoek uitdaging op. Dat houdt je motor soepel'],['❓','Als iets toch een keer niet wil lukken, mag je altijd om hulp vragen']]},
+     moving:{text:'Jouw aandacht werkt op een heel eigen manier. Als iets jou echt interesseert, kun jij je beter concentreren dan wie dan ook. Maar bij dingen die je niet interesseren, lijkt er iets in je brein weg te zakken. Er is een stofje nodig om je motor op gang te brengen, en dat stofje komt het beste vrij als iets echt interessant of uitdagend is. Dat is geen keuze. Dat is gewoon hoe jouw systeem werkt.',tips:[['⏱️','Werk in korte blokjes (15 tot 20 minuten) met een echte pauze ertussen'],['🎯','Vraag jezelf: "Waarom doe ik dit eigenlijk?" Een reden helpt je brein starten'],['🏃','Even bewegen vóór een moeilijke taak helpt je hoofd op gang'],['🎵','Muziek op de achtergrond kan helpen bij taken die je minder leuk vindt']]},
+     mix:{text:'Jouw brein werkt op een heel eigen manier. Als iets jou echt aanspreekt, kun jij verder gaan dan wie dan ook. Maar bij dingen die je niet interesseren, staat er als het ware een muur. Die muur is echt. Je brein heeft een speciaal stofje nodig om te starten, en dat stofje komt pas vrij als iets echt de moeite waard voelt. Dat is niet lui. Dat is hoe jouw motor gebouwd is.',tips:[['⏱️','Gebruik een timer. Zo weet je brein dat het een einde heeft'],['🎯','Koppel elke taak aan iets wat jij wél interessant vindt'],['🏃','Beweeg elke dag vóór school of huiswerk. Dit zet je brein echt aan'],['🗂️','Maak je werkplek rustig: minder spullen, minder afleiding'],['🌟','Maak kleine stapjes zichtbaar. Jouw brein heeft snelle, kleine beloningen nodig']]}
+   }
+  },
+  {id:'slaap',name:'Slaap & Bijkomen',sub:'Hoe goed je slaapt en hoeveel rust je nodig hebt',icon:'🌙',color:'bc-lav',
+   buddy:{name:'NEVEL',emoji:'🌙',desc:'Nevel is een zacht wolkachtig blauwgrijs wezentje dat een beetje zweeft en altijd een klein kussentje bij zich draagt. Zijn ogen zijn half dicht, niet omdat hij ongeïnteresseerd is, maar omdat hij altijd bezig is met herstellen.'},
+   says:'Hoi... ik ben Nevel. Mijn brein werkt heel hard en heeft daarna ook heel veel tijd nodig om bij te komen. Zoals een telefoon op 1%. Ik heb een lange oplaadtijd. En dat is oké. Rust is voor mij geen luxe, het is echt nodig. Jij ook? Dan snappen wij elkaar. Hoe ga jij mij noemen?',
+   qs:['Het is moeilijk om in slaap te vallen omdat mijn hoofd of mijn lichaam maar niet stopt.','Na een drukke dag voel ik me uitgeput op een manier die verder gaat dan gewoon moe zijn.','Ik slaap soms lang maar voel me toch nog moe als ik wakker word.','Ik slaap veel beter in mijn eigen bed en vertrouwde omgeving dan ergens anders.','Na een dag waarop er veel is gebeurd, heb ik meerdere dagen nodig om me weer normaal te voelen.'],
+   beg:'Een hoge uitkomst hier betekent dat het kind significant meer hersteltijd nodig heeft. Slaapproblemen bij neurodivergente kinderen zijn veelvoorkomend en neurobiologisch verklaarbaar. Het brein verwerkt overdag veel meer informatie en heeft daarna meer tijd nodig om alles op te slaan en te herstellen. Een vast slaapritme, reductie van schermtijd voor het slapengaan en een rustige slaapomgeving zijn de best onderbouwde aanpakken. Bij aanhoudende slaapproblemen is overleg met een huisarts of kinderarts zinvol.',
+   levels:{
+     rustig:{text:'Jouw lichaam en hoofd vinden \'s avonds redelijk makkelijk hun weg naar rust. Je slaapt goed genoeg om de volgende dag weer opgeladen te zijn.',tips:[['🌙','Blijf zorgen voor een vaste bedtijdroutine. Je lichaam houdt van ritme'],['💬','Als je toch een keer slecht slaapt, is dat normaal en gaat het voorbij']]},
+     moving:{text:'Je brein verwerkt tijdens het slapen alles van de dag. Als jouw brein overdag veel heeft meegemaakt, heeft het \'s nachts ook meer tijd nodig om dat allemaal te verwerken. Dat kan betekenen dat je moeilijker in slaap valt, minder diep slaapt, of moe wakker wordt. Dat is logisch. Jouw brein heeft gewoon meer laadtijd nodig.',tips:[['📵','Schermen uitzetten een half uur voor bedtijd helpt echt'],['🌙','Elke avond hetzelfde ritueel (wassen, boek, muziek). Je brein wordt er rustig van'],['🛁','Een warm bad of douche voor het slapen helpt je lichaam te zakken'],['🌅','\'s Ochtends even buiten in het daglicht helpt je dag goed starten']]},
+     mix:{text:'Jouw brein en lichaam hebben echt veel hersteltijd nodig. Meer dan bij veel andere kinderen. Dat is niet omdat je zwak bent. Je brein werkt de hele dag heel hard en heeft daarna gewoon veel laadtijd nodig. Vergelijk het met een telefoon die de hele dag op volle kracht heeft gedraaid. Die heeft ook een lange oplaadtijd nodig. Slaap en rust zijn voor jou geen extra\'s. Ze zijn de basis waarop alles staat.',tips:[['📵','Schermen echt uitzetten voor bedtijd. Dit is voor jou extra belangrijk'],['🌙','Elke avond hetzelfde ritueel. Je brein leert zo dat het veilig is om los te laten'],['🎵','Rustige muziek of een luisterboek kan helpen met inslapen'],['🛋️','Bouw ook overdag rustmomenten in. Niet alleen \'s avonds'],['🏠','Zorg dat je slaapplek zo rustig en donker mogelijk is']]}
+   }
+  },
+  {id:'lichaam',name:'Lichaam & Buik',sub:'Hoe jouw lichaam en buik reageren op spanning',icon:'🫧',color:'bc-mint',
+   buddy:{name:'KNOOP',emoji:'🫧',desc:'Knoop is een groen-geel monstertje met een grote ronde buik vol kleine gloeilampjes en knopjes. Als hij gespannen is gaan er lampjes branden. Als hij ontspannen is zijn ze allemaal zacht en rustig.'},
+   says:'Hoi! Mijn buik vertelt mij altijd hoe ik me voel, soms zelfs eerder dan mijn hoofd het weet. Als ik zenuwachtig ben gaan mijn lampjes branden. Ken jij dat? Jouw buik is eigenlijk een tweede brein. Hij stuurt de hele dag berichtjes. Ademen helpt die berichtjes zachter te maken. Hoe ga jij mij noemen?',
+   qs:['Mijn buik, hoofd of lichaam doet pijn of voelt raar als ik gestrest, zenuwachtig of moe ben.','Ik merk soms pas laat dat ik moe, hongerig of gespannen ben, en dan komt het ineens hard aan.','Ik heb spanning in mijn lichaam (strakke schouders, gebalde handen, gespannen buik) zonder precies te weten waarom.','Pijn, warmte of druk voelt bij mij sterker of heftiger aan dan bij anderen.','Als mijn routine verandert (logeren, reizen, andere dagindeling), heeft mijn lichaam of buik daar last van.'],
+   beg:'Een hoge uitkomst hier betekent dat het kind sterke signalen ervaart vanuit het lichaam, maar die soms moeilijk kan lezen of pas laat opmerkt. De verbinding tussen buik en brein is bij dit kind extra actief. Buikpijn of lichamelijke klachten bij stress zijn neurobiologisch reëel en mogen serieus worden genomen. Vaste eetmomenten, buikademhaling en lichaamsbewustzijnsoefeningen kunnen helpen. Behandel lichamelijke klachten nooit als aanstellerij.',
+   levels:{
+     rustig:{text:'Jouw lichaam en buik reageren rustig op de dag. Je merkt signalen van stress en vermoeidheid redelijk op tijd op, en je herstelt snel. Jouw lichaam en hoofd werken goed samen.',tips:[['🧘','Blijf luisteren naar wat je lichaam je vertelt. Die signalen zijn er altijd voor een reden'],['💬','Af en toe even checken hoe je je voelt is altijd slim, ook als alles goed gaat']]},
+     moving:{text:'Wist je dat je buik eigenlijk een soort tweede brein is? Echt waar! Er zitten heel veel zenuwcellen in je buik, en die staan in direct contact met je hoofd. Als jij gespannen of zenuwachtig bent, voelt je buik dat meteen mee. Soms zelfs al voordat je hoofd het doorheeft. Dat is jouw lichaam dat probeert je te helpen.',tips:[['🧘','Check \'s ochtends of \'s avonds even: hoe voelt mijn lichaam? Waar voel ik spanning?'],['🍽️','Eet op vaste tijden. Je lichaam en buik houden van een ritme'],['🌊','Adem diep als je spanning voelt: 4 tellen in, 4 tellen uit'],['🎵','Neuriën of zingen kalmeert je buik via de zenuw die hem verbindt met je hoofd']]},
+     mix:{text:'Jouw lichaam en buik zijn heel sterk verbonden met hoe jij je vanbinnen voelt. Als er iets spannends of moeilijks is, voel jij dat door je hele lijf. Jouw buik stuurt voortdurend berichtjes naar je hoofd, en bij jou staan die berichtjes extra luid. Jij en de mensen om je heen mogen dit serieus nemen. Buikpijn of lichamelijke spanning bij stress is geen aanstellerij. Het is echt.',tips:[['🍽️','Eet elke dag op vaste tijden. Voorspelbaarheid kalmeert je lichaam'],['🌊','Oefen buikademhaling: adem diep in je buik, 4 tellen in en 4 tellen uit'],['🎵','Neuriën of hummen werkt echt. Het kalmeert de verbinding tussen je buik en hoofd'],['🧘','Na een spannende dag: even liggen, je hand op je buik leggen en rustig ademen'],['🛁','Een warm bad of douche helpt lichamelijke spanning los te laten']]}
+   }
+  },
+  {id:'sociaal',name:'Vrienden & Samen Zijn',sub:'Hoeveel energie sociale situaties jou kosten',icon:'🌀',color:'bc-teal',
+   buddy:{name:'ECHO',emoji:'🌀',desc:'Echo is een zachtblauw wezentje met grote zachte voelsprieten die altijd een beetje meebewegen met de mensen om hem heen. Hij voelt precies aan wanneer iemand verdrietig is, ook als diegene lacht.'},
+   says:'Hoi. Ik voel altijd aan hoe anderen zich voelen. Dat maakt mij een fijne vriend, maar het kost ook veel energie. Na een dag met veel mensen heb ik echt tijd alleen nodig om weer op te laden. Ken jij dat? Dat is helemaal oké. Hoe ga jij mij noemen?',
+   qs:['Met andere kinderen zijn kost mij meer energie dan het andere kinderen lijkt te kosten.','Na school of een afspraakje heb ik tijd alleen nodig voordat ik iets anders kan doen.','Ik voel goed aan hoe anderen zich voelen, ook als ze niets zeggen.','Ik speel liever met één of twee vrienden dan in een grote groep.','Ik doe soms anders dan ik me voel om erbij te horen of om niet op te vallen, en dat kost energie.'],
+   beg:'Een hoge uitkomst hier betekent dat sociale situaties veel energie kosten, ook als het kind ze leuk vindt. Het kind voelt veel aan bij anderen en past zich vaak aan om erbij te horen. Dat aanpassen kost energie die van buiten onzichtbaar is. Na sociale situaties is hersteltijd geen voorkeur maar een behoefte. Herken sociale uitputting als regulatiebehoefte, niet als gedragsprobleem. Een teruggetrokken kind na school is mogelijk gewoon uitgeput, niet onwillig.',
+   levels:{
+     rustig:{text:'Samen zijn met anderen kost jou weinig extra energie. Je sluit makkelijk aan bij anderen en hebt na contact niet veel hersteltijd nodig. Weet ook dat andere kinderen dit soms heel anders ervaren, en dat jij hen daarin kunt steunen.',tips:[['🤝','Samen zijn gaat jou goed af. Blijf nieuwsgierig naar mensen om je heen'],['💬','Als je toch een keer moe bent na een drukke sociale dag, is dat gewoon een teken dat je even rust nodig hebt']]},
+     moving:{text:'Samen zijn met anderen is voor het brein eigenlijk best veel werk. Je moet luisteren, begrijpen, reageren, aanvoelen en je aanpassen. Dat is heel veel tegelijk. Bij jou gaat dat extra werk kosten, want jij voelt ook nog eens heel goed aan hoe anderen zich voelen. Dat maakt je een fijne vriend om te hebben. Maar het betekent ook dat jij na een sociale dag meer hersteltijd nodig hebt.',tips:[['🏠','Plan bewust rustige tijd na school. Dit is jouw laadtijd'],['🤝','Eén goede vriend is meer waard dan een grote vriendengroep'],['🎮','Samen iets doen (spelen, bouwen, kijken) is ook echte verbinding. Praten hoeft niet altijd'],['🐾','Tijd met dieren geeft verbinding zonder sociale druk']]},
+     mix:{text:'Samen zijn met anderen kost jou echt veel energie. Ook als je het leuk vindt. Je voelt van alles aan bij anderen, je past je aan, je doet je best om erbij te horen. Dat is onzichtbaar werk. Van buiten ziet niemand hoe hard jij je best doet, maar van binnen merk jij het wel. Jij en de mensen om je heen mogen dit serieus nemen. Rust na sociale situaties is voor jou geen luxe. Het is echt nodig.',tips:[['🏠','Rust na school is voor jou echt noodzaak. Plan het in'],['🤝','Kies voor één-op-één tijd boven grote groepen als je kunt'],['🎮','Naast elkaar iets doen zonder te hoeven praten is ook verbinding, en kost minder'],['🐾','Dieren knuffelen geeft je brein rust en warmte zonder sociale druk'],['💬','Je hoeft jezelf niet altijd aan te passen. Zoek plekken waar je gewoon jij mag zijn']]}
+   }
+  },
+  {id:'motivatie',name:'Motivatie & Beloning',sub:'Wat jou op gang brengt en energie geeft',icon:'🔥',color:'bc-coral',
+   buddy:{name:'VLAM',emoji:'🔥',desc:'Vlam is een rood-oranje monstertje met een kleine vlam op zijn hoofd die groter wordt als hij ergens enthousiast over is, en kleiner als hij verveeld of moe is. Hij is erg expressief en altijd in beweging als iets hem interesseert.'},
+   says:'Hoi! Als iets mij interesseert staat mijn vlam op vol vuur. Maar als iets saai is? Dan is mijn vlam bijna uit. Dat voelt soms frustrerend. Maar ik heb geleerd: bewegen helpt, muziek helpt, en een goede reden helpt. Dan komt mijn vlam langzaam weer terug. Hoe ga jij mij noemen?',
+   qs:['Ik doe dingen met plezier als ik ze echt leuk of interessant vind, maar anders lukt het nauwelijks.','Beginnen met een saaie of verplichte taak voelt als een muur die ik niet over kom.','Als het te rustig of te saai wordt, zoek ik zelf iets spannenders of actiefs op.','Complimenten of beloningen van anderen helpen mij minder dan bij andere kinderen. Ik moet het zelf willen.','Er zijn momenten dat niets mij echt aanspreekt of motiveert, ook al zijn er wel leuke dingen.'],
+   beg:'Een hoge uitkomst hier betekent dat het beloningssysteem van het kind sterker reageert op intrinsieke interesse dan op externe beloning. Stickers, punten en complimenten hebben minder effect dan voor veel andere kinderen. De muur bij het starten van saaie taken is neurobiologisch reëel. Externe straf voor niet-starten vergroot die muur alleen maar. Betekenisgeving, keuzeruimte en beweging zijn de meest effectieve aanpakken.',
+   levels:{
+     rustig:{text:'Jij kunt jezelf redelijk goed motiveren, ook voor dingen die niet meteen superleuk zijn. Je motor slaat redelijk makkelijk aan.',tips:[['🎯','Blijf uitdaging en interesse opzoeken. Dat houdt je motor draaiende'],['❓','Als iets toch een keer niet wil lukken, mag je altijd om een zetje vragen']]},
+     moving:{text:'In je brein zit een beloningssysteem. Als je iets doet wat je leuk of interessant vindt, maakt je brein een stofje aan dat ervoor zorgt dat je door wilt gaan. Bij jou werkt dat systeem heel goed bij dingen die je echt wilt. Maar bij saaie of verplichte dingen maakt je brein dat stofje minder makkelijk aan. Dan voelt starten zwaar. Dat is niet omdat je lui bent. Dat is gewoon hoe jouw motor werkt.',tips:[['🎯','Vraag jezelf: "Waarom doe ik dit?" Een echte reden helpt je brein starten'],['🎵','Muziek aanzetten bij moeilijke taken helpt je op gang'],['🏃','Even bewegen voor een verplichte taak geeft je brein het zetje dat het nodig heeft'],['🌟','Maak kleine stapjes zichtbaar. Elk stapje telt']]},
+     mix:{text:'Jouw brein reageert heel sterk op dingen die jou écht aanspreken, en bijna helemaal niet op dingen die dat niet doen. Als iets je interesseert, kun jij je er volledig in storten. Maar als iets je niet aanspreekt, staat er een echte muur. Die muur is echt. Je kunt er niet zomaar overheen stappen als je dat wilt. Dat is niet lui. Dat is hoe jouw systeem is gebouwd.',tips:[['🎯','Koppel elke taak aan iets wat jij wél wilt: "Als ik dit doe, dan..."'],['🎵','Muziek die je energie geeft helpt je beginnen aan moeilijke taken'],['🏃','Beweeg elke dag. Dit is voor jou de meest directe manier om je brein aan te zetten'],['🌟','Maak je voortgang zichtbaar. Je brein heeft snel bewijs nodig dat het werkt'],['🧩','Zoek samen naar manieren om verplichte dingen te koppelen aan jouw interesses']]}
+   }
+  }
+];
+
+const ANS=[
+  {emoji:'😴',label:'Nooit',sub:'Dit herken ik (bijna) nooit bij mezelf',v:1},
+  {emoji:'🙂',label:'Soms',sub:'Dit herken ik soms bij mezelf',v:2},
+  {emoji:'😐',label:'Regelmatig',sub:'Dit herken ik regelmatig bij mezelf',v:3},
+  {emoji:'😟',label:'Vaak',sub:'Dit herken ik vaak bij mezelf',v:4},
+  {emoji:'😵',label:'Bijna altijd',sub:'Dit herken ik bijna altijd bij mezelf',v:5}
+];
+
+let cD=0,cQ=0;
+let ans=Array(7).fill(null).map(()=>Array(5).fill(null));
+let scores=Array(7).fill(0);
+
+function getLevel(s){return s<=9?'rustig':s<=17?'moving':'mix';}
+function getLevelInfo(l){
+  if(l==='rustig') return {label:'Rustig',cls:'lv-rustig'};
+  if(l==='moving') return {label:'In beweging',cls:'lv-moving'};
+  return {label:'Jouw unieke mix',cls:'lv-mix'};
+}
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function startQuiz(){cD=0;cQ=0;ans=Array(7).fill(null).map(()=>Array(5).fill(null));showQ();showScreen('screen-question');}
+
+function showQ(){
+  const d=D[cD];
+  const tot=cD*5+cQ+1;
+  document.getElementById('q-counter').textContent=tot+' / 35';
+  document.getElementById('progress-fill').style.width=((tot/35)*100)+'%';
+  document.getElementById('d-icon').textContent=d.icon;
+  document.getElementById('d-name').textContent=d.name;
+  document.getElementById('d-sub').textContent=d.sub;
+  document.getElementById('q-num').textContent='Vraag '+(cQ+1)+' van 5';
+  document.getElementById('q-text').textContent=d.qs[cQ];
+  const ac=document.getElementById('answers');
+  ac.innerHTML='';
+  ANS.forEach(a=>{
+    const b=document.createElement('button');
+    b.className='answer-btn'+(ans[cD][cQ]===a.v?' selected':'');
+    b.innerHTML='<span class="a-emoji">'+a.emoji+'</span><div><div class="a-label">'+a.label+'</div><div class="a-sub">'+a.sub+'</div></div>';
+    b.onclick=()=>selectA(a.v,b);
+    ac.appendChild(b);
+  });
+  document.getElementById('btn-prev').style.display=(cD===0&&cQ===0)?'none':'inline-flex';
+  document.getElementById('btn-next').textContent=(cQ===4&&cD===6)?'Bekijk mijn profiel 🎉':'Volgende →';
+  const qc=document.getElementById('question-card');
+  qc.style.animation='none';qc.offsetHeight;qc.style.animation='slideIn .3s ease';
+  qc.style.border='2px solid transparent';
+}
+
+function selectA(v,btn){
+  ans[cD][cQ]=v;
+  document.querySelectorAll('.answer-btn').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+  setTimeout(()=>nextQ(),280);
+}
+
+function nextQ(){
+  if(ans[cD][cQ]===null){
+    const qc=document.getElementById('question-card');
+    qc.style.border='2px solid var(--blush-mid)';
+    setTimeout(()=>qc.style.border='2px solid transparent',700);
+    return;
+  }
+  if(cQ<4){cQ++;showQ();}
+  else{
+    scores[cD]=ans[cD].reduce((a,b)=>a+b,0);
+    if(cD<6){showTrans();}else{showResults();}
+  }
+}
+
+function prevQ(){
+  if(cQ>0){cQ--;showQ();}
+  else if(cD>0){cD--;cQ=4;showQ();}
+}
+
+function showTrans(){
+  const d=D[cD],nx=D[cD+1];
+  document.getElementById('trans-title').textContent='Super gedaan!';
+  document.getElementById('trans-msg').textContent='Je hebt alle vragen over '+d.name+' ingevuld.';
+  document.getElementById('trans-next').innerHTML=nx.icon+' Volgende: '+nx.name;
+  showScreen('screen-transition');
+}
+
+function startNextDomain(){cD++;cQ=0;showQ();showScreen('screen-question');}
+
+function showResults(){
+  buildGrid();buildBuddies();buildBeg();showScreen('screen-results');
+}
+
+function buildGrid(){
+  const g=document.getElementById('profile-grid');g.innerHTML='';
+  D.forEach((d,i)=>{
+    const li=getLevelInfo(getLevel(scores[i]));
+    const el=document.createElement('div');el.className='profile-item';
+    el.innerHTML='<span class="pi-icon">'+d.icon+'</span><div><div class="pi-name">'+d.name+'</div><span class="level-badge '+li.cls+'">'+li.label+'</span></div>';
+    g.appendChild(el);
+  });
+}
+
+function buildBuddies(){
+  const ranked=D.map((d,i)=>({d,i,s:scores[i]})).sort((a,b)=>b.s-a.s).slice(0,3);
+  const c=document.getElementById('buddy-cards');c.innerHTML='';
+  ranked.forEach(({d,i})=>{
+    const lv=getLevel(scores[i]);const li=getLevelInfo(lv);const ld=d.levels[lv];
+    const tips=ld.tips.map(([ic,t])=>'<div class="tip-item"><span class="tip-icon">'+ic+'</span><span>'+t+'</span></div>').join('');
+    const card=document.createElement('div');card.className='buddy-card '+d.color;
+    card.innerHTML=`<div class="buddy-top"><div class="buddy-avatar">${d.buddy.emoji}</div><div><div class="buddy-domain-label">${d.name}</div><div class="buddy-name-big">${d.buddy.name}</div><span class="level-badge ${li.cls}">${li.label}</span></div></div><p class="buddy-desc">${d.buddy.desc}</p><div class="buddy-says-box"><div class="bsb-label">${d.buddy.name} zegt:</div><div class="bsb-text">"${d.says}"</div></div><div class="outcome-title">Wat dit betekent voor jou</div><div class="outcome-text">${ld.text}</div><div class="outcome-title">Wat kan helpen</div><div class="tips-list">${tips}</div><div class="name-section"><div class="name-label">✏️ Geef ${d.buddy.name} een naam!</div><input class="name-input" type="text" placeholder="Schrijf hier jouw naam voor deze buddy..." maxlength="40"></div>`;
+    c.appendChild(card);
+  });
+}
+
+function buildBeg(){
+  const c=document.getElementById('beg-domains');c.innerHTML='';
+  D.forEach((d,i)=>{
+    const li=getLevelInfo(getLevel(scores[i]));
+    const el=document.createElement('div');el.className='beg-domain';
+    el.innerHTML='<div class="beg-domain-title">'+d.icon+' '+d.name+' <span class="level-badge '+li.cls+'">'+li.label+'</span></div><p>'+d.beg+'</p>';
+    c.appendChild(el);
+  });
+}
+
+function toggleBeg(btn){
+  const c=document.getElementById('beg-content');
+  const a=btn.querySelector('.t-arrow');
+  c.classList.toggle('visible');a.classList.toggle('open');
+}
+
+function restartQuiz(){
+  cD=0;cQ=0;ans=Array(7).fill(null).map(()=>Array(5).fill(null));scores=Array(7).fill(0);
+  showScreen('screen-intro');
+}
+</script>
+</body>
+</html>
